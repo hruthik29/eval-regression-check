@@ -1,0 +1,19 @@
+{
+  "name": "evalgate",
+  "version": "0.1.0",
+  "description": "Tells a real drop in an AI eval from random noise",
+  "type": "module",
+  "author": "Hruthik Narayan Sarva",
+  "repository": "github:hruthik29/evalgate",
+  "engines": { "node": ">=22" },
+  "bin": { "evalgate": "dist/cli.js" },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "site": "npm run build && node site/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.ts"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}

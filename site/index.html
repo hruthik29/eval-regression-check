@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evalgate: did your AI get worse, or did you get unlucky?</title>
+<meta name="description" content="Run the same AI agent twice and its score drops almost half the time. evalgate tells a real drop from luck.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h12' stroke='%23257de0' stroke-width='2'/%3E%3Ccircle cx='8' cy='8' r='3.5' fill='%23f47230'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="name">evalgate</p>
+    <h1>Did your AI get worse, or did you get unlucky?</h1>
+    <p class="lead">Run the same AI agent twice on the same tests and its score drops almost half the time. evalgate tells a real drop from luck, so your build fails only when it should.</p>
+  </header>
+  <section aria-labelledby="try">
+    <h2 id="try">Run it again. Nothing has changed.</h2>
+    <p>These are real recorded runs of one AI agent on the same customer service tasks. Each press picks two attempts at every task and compares them.</p>
+    <div class="tasks" role="group" aria-label="Choose an agent" id="agents"></div>
+    <div class="row"><button class="go" id="again" type="button">Run it again</button><button class="quiet" id="many" type="button">Run it 100 times</button></div>
+    <div class="result" id="result" aria-live="polite"></div>
+    <table class="tally"><caption class="note">False alarms so far</caption><tbody id="tally"></tbody></table>
+  </section>
+  <section aria-labelledby="own">
+    <h2 id="own">Check your own results</h2>
+    <p>Paste one row for each test: a case name, and a score from 0 to 1. Repeat a case if you ran it more than once. It all stays in your browser.</p>
+    <div class="two">
+      <label>Before<textarea id="before" spellcheck="false"></textarea></label>
+      <label>After<textarea id="after" spellcheck="false"></textarea></label>
+    </div>
+    <div class="row"><label>Largest drop you can live with: <input type="number" id="margin" value="5" min="0.5" max="50" step="0.5"> points</label></div>
+    <div class="result" id="mine" aria-live="polite"></div>
+  </section>
+  <section aria-labelledby="works">
+    <h2 id="works">Is it any good?</h2>
+    <p>False alarms when an agent is compared with itself, over 4,000 reruns of each:</p>
+    <div class="scroll"><table id="same"></table></div>
+    <p>It also has to notice real drops. Here the score really fell by 10 points, in simulated tests with one run of each case:</p>
+    <div class="scroll"><table id="power"></table></div>
+  </section>
+  <section aria-labelledby="ci">
+    <h2 id="ci">Put it in your build</h2>
+    <pre>npx github:hruthik29/evalgate before.csv after.csv --margin 5</pre>
+  </section>
+  <section aria-labelledby="limits">
+    <h2 id="limits">What it can't do</h2>
+    <ul>
+      <li><strong>Small test sets stay unsure.</strong> With 30 cases it catches a 10-point drop only about a quarter of the time. It tells you so, and says how many cases you need.</li>
+      <li><strong>An unchanged agent still sets it off about 1 time in 20.</strong> If you check many versions, expect a few false alarms.</li>
+      <li><strong>It trusts your scores.</strong> If your grader is wrong, so is the answer.</li>
+      <li><strong>Cases must be separate.</strong> Ten rewordings of one question count as one case, not ten.</li>
+    </ul>
+    <p class="links"><a href="https://github.com/hruthik29/evalgate">Code and method on GitHub</a></p>
+    <p class="note">Agent runs are from <a href="https://github.com/sierra-research/tau2-bench">τ²-bench</a> (MIT licence).</p>
+  </section>
+</main>
+<script src="app.js" type="module"></script>
+</body>
+</html>

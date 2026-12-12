@@ -1,0 +1,7 @@
+node_modules/
+dist/
+site/engine/
+/data/
+__pycache__/
+site/outcomes.json
+site/summary.json
