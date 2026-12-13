@@ -40,7 +40,7 @@ const same = agents.map(({ agent, domain, tasks }) => {
     agent, domain, cases: Object.keys(tasks).length,
     anyDrop: rate(reports, (r) => r.change < 0),
     over5: rate(reports, (r) => r.change <= -0.05 + 1e-9),
-    evalgate: rate(reports, (r) => r.verdict === "worse"),
+    paired: rate(reports, (r) => r.verdict === "worse"),
     unsure: rate(reports, (r) => r.verdict === "unsure"),
   };
 });

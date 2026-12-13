@@ -65,9 +65,9 @@ function showRun(r) {
     el("p", { className: "note", textContent: "Dot: the change you see. Bar: where the real change is likely to be. Shaded: a drop of 5 or more." }),
     el("div", { className: "verdicts" },
       el("div", { className: dropped ? "worse" : "safe" }, el("span", { textContent: "“Fail if the score drops”" }), el("b", { textContent: dropped ? "False alarm" : "Passes" })),
-      el("div", { className: r.verdict }, el("span", { textContent: "evalgate" }), el("b", { textContent: r.verdict === "worse" ? "False alarm" : SAY[r.verdict] }))));
+      el("div", { className: r.verdict }, el("span", { textContent: "This tool" }), el("b", { textContent: r.verdict === "worse" ? "False alarm" : SAY[r.verdict] }))));
   const row = (name, n) => el("tr", {}, el("td", { textContent: name }), el("td", { textContent: `${n} of ${tally.runs}` }), el("td", { textContent: `${Math.round((100 * n) / tally.runs)}%` }));
-  $("tally").replaceChildren(row("Fail if the score drops at all", tally.any), row("Fail if it drops 5 points or more", tally.five), row("evalgate", tally.gate));
+  $("tally").replaceChildren(row("Fail if the score drops at all", tally.any), row("Fail if it drops 5 points or more", tally.five), row("This tool", tally.gate));
 }
 function choose(name) {
   chosen = name;
@@ -122,7 +122,7 @@ check();
 
 const whole = (v) => `${Math.round(v * 100)}%`;
 const table = (id, head, rows) => $(id).append(el("tr", {}, ...head.map((t) => el("th", { textContent: t }))), ...rows.map((r) => el("tr", {}, ...r.map((t) => el("td", { textContent: t })))));
-table("same", ["Agent, compared with itself", "Tasks", "Any drop fails", "5-point drop fails", "evalgate"],
-  summary.same.map((s) => [`${NAMES[s.agent]}, ${s.domain}`, s.cases, whole(s.anyDrop), whole(s.over5), whole(s.evalgate)]));
+table("same", ["Agent, compared with itself", "Tasks", "Any drop fails", "5-point drop fails", "This tool"],
+  summary.same.map((s) => [`${NAMES[s.agent]}, ${s.domain}`, s.cases, whole(s.anyDrop), whole(s.over5), whole(s.paired)]));
 table("power", ["Cases", "Catches the 10-point drop", "False alarms when nothing changed"],
   summary.simulated.filter((s) => s.repeats === 1 && s.level === 0.6).map((s) => [s.cases, whole(s.caught10), whole(s.falseAlarm)]));

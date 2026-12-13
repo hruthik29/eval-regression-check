@@ -1,16 +1,25 @@
-# evalgate
+# eval-regression-check
 
-[![ci](https://github.com/hruthik29/evalgate/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/evalgate/actions/workflows/ci.yml)
+[![ci](https://github.com/hruthik29/eval-regression-check/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/eval-regression-check/actions/workflows/ci.yml)
 
 Tells a real drop in an AI eval from random noise.
 
 Run the same AI agent twice on the same tests and its score drops almost half the time. A build that
-fails on any drop teaches people to ignore it. evalgate fails only when luck is an unlikely
+fails on any drop teaches people to ignore it. This tool fails one only when luck is an unlikely
 explanation, and says so when there is too little evidence to tell.
 
-**[Try it with real agent runs, or your own results](https://hruthik29.github.io/evalgate/)**
+**[Try it with real agent runs, or your own results](https://hruthik29.github.io/eval-regression-check/)**
 
 ![The same agent run twice, with a false alarm](docs/screenshot.png)
+
+## At a glance
+
+| | |
+|---|---|
+| **Problem** | AI agents give different results on every run, so comparing two scores mostly measures luck |
+| **Approach** | Pair the test cases, find the likely range of the real change, compare it with a margin you choose |
+| **Built with** | TypeScript, with no runtime dependencies |
+| **Tested on** | Recorded runs of four AI models on two kinds of task, plus simulated drops |
 
 ## Use it
 
@@ -18,7 +27,7 @@ Needs Node.js 22 or later. Each file (CSV, JSON or JSON Lines) has one row for e
 case: a `case` and a `score` from 0 to 1, or pass/fail.
 
 ```sh
-npx github:hruthik29/evalgate before.csv after.csv --margin 5
+npx github:hruthik29/eval-regression-check before.csv after.csv --margin 5
 ```
 
 ```
@@ -38,6 +47,10 @@ Look at these first:
 | **Worse** | There is very likely a real drop | 1 |
 | **Unsure** | Could be luck. It says how many cases would settle it | 0, or 1 with `--strict` |
 
+The page does the same with results you paste in. Nothing is uploaded:
+
+<img src="docs/own-results.png" width="680" alt="Two pasted result files with the verdict that the score really dropped">
+
 ## Does it work?
 
 **False alarms.** I compared eight real agents with themselves, using recorded repeat runs from
@@ -48,7 +61,7 @@ false alarm.
 |---|---|
 | Fail if the score drops at all | 43% to 47% |
 | Fail if it drops 5 points or more | 11% to 23% |
-| **evalgate** | **4% to 5%** |
+| **This tool** | **4% to 5%** |
 
 **Real drops.** In simulated evals with one run of each case, where the score really fell 10 points:
 
@@ -57,6 +70,8 @@ false alarm.
 | 30 | 25% | 4% |
 | 100 | 66% | 5% |
 | 300 | 98% | 5% |
+
+<img src="docs/accuracy.png" width="680" alt="Tables of false alarms and of real drops caught">
 
 Every number is in [`results/summary.json`](results/summary.json), and `node bench/run.mjs` makes
 it again.
@@ -78,6 +93,17 @@ it again.
 - It trusts your scores. If the grader is wrong, so is the verdict.
 - Cases must be independent. Give rewordings of one question the same case name.
 - It judges the average. A fix in one area can hide a break in another, so test key areas separately.
+
+## Where things are
+
+| Path | What it does |
+|---|---|
+| [`src/gate.ts`](src/gate.ts) | The statistics and the verdict |
+| [`src/read.ts`](src/read.ts) | Reads CSV, JSON and JSON Lines |
+| [`src/cli.ts`](src/cli.ts) | The command |
+| [`bench/run.mjs`](bench/run.mjs) | Measures false alarms and missed drops |
+| [`results/summary.json`](results/summary.json) | Every number above |
+| [`site/`](site/) | The browser demo |
 
 ## Development
 

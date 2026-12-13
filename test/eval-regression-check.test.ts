@@ -72,7 +72,7 @@ test("bad files say what is wrong", () => {
 });
 
 test("the command fails a build only when it should", () => {
-  const dir = mkdtempSync(join(tmpdir(), "evalgate-"));
+  const dir = mkdtempSync(join(tmpdir(), "eval-regression-check-"));
   const save = (name: string, r: Results) => {
     const file = join(dir, name);
     writeFileSync(file, `case,score\n${[...r].map(([id, v]) => `${id},${v[0]}`).join("\n")}`);

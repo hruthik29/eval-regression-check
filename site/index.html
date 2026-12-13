@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>evalgate: did your AI get worse, or did you get unlucky?</title>
-<meta name="description" content="Run the same AI agent twice and its score drops almost half the time. evalgate tells a real drop from luck.">
+<title>Eval Regression Check: did your AI get worse, or did you get unlucky?</title>
+<meta name="description" content="Run the same AI agent twice and its score drops almost half the time. This tool tells a real drop from luck.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h12' stroke='%23257de0' stroke-width='2'/%3E%3Ccircle cx='8' cy='8' r='3.5' fill='%23f47230'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <header>
-    <p class="name">evalgate</p>
+    <p class="name">Eval Regression Check</p>
     <h1>Did your AI get worse, or did you get unlucky?</h1>
-    <p class="lead">Run the same AI agent twice on the same tests and its score drops almost half the time. evalgate tells a real drop from luck, so your build fails only when it should.</p>
+    <p class="lead">Run the same AI agent twice on the same tests and its score drops almost half the time. This tool tells a real drop from luck, so your build fails only when it should.</p>
   </header>
   <section aria-labelledby="try">
     <h2 id="try">Run it again. Nothing has changed.</h2>
@@ -42,7 +42,7 @@
   </section>
   <section aria-labelledby="ci">
     <h2 id="ci">Put it in your build</h2>
-    <pre>npx github:hruthik29/evalgate before.csv after.csv --margin 5</pre>
+    <pre>npx github:hruthik29/eval-regression-check before.csv after.csv --margin 5</pre>
   </section>
   <section aria-labelledby="limits">
     <h2 id="limits">What it can't do</h2>
@@ -52,7 +52,7 @@
       <li><strong>It trusts your scores.</strong> If your grader is wrong, so is the answer.</li>
       <li><strong>Cases must be separate.</strong> Ten rewordings of one question count as one case, not ten.</li>
     </ul>
-    <p class="links"><a href="https://github.com/hruthik29/evalgate">Code and method on GitHub</a></p>
+    <p class="links"><a href="https://github.com/hruthik29/eval-regression-check">Code and method on GitHub</a></p>
     <p class="note">Agent runs are from <a href="https://github.com/sierra-research/tau2-bench">τ²-bench</a> (MIT licence).</p>
   </section>
 </main>

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: evalgate
+    name: eval-regression-check
     runtime: static
     buildCommand: npm ci && npm run site
     staticPublishPath: site

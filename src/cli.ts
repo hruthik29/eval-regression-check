@@ -4,7 +4,7 @@ import { parseArgs } from "node:util";
 import { gate, type Report } from "./gate.ts";
 import { readResults } from "./read.ts";
 
-const HELP = `evalgate before.csv after.csv
+const HELP = `eval-regression-check before.csv after.csv
 
   --margin 5   the largest drop you can live with, in points (default 5)
   --strict     also fail when there is too little evidence to say
@@ -68,6 +68,6 @@ function main(): number {
 try {
   process.exitCode = main();
 } catch (e) {
-  console.error(`evalgate: ${e instanceof Error ? e.message : e}`);
+  console.error(`eval-regression-check: ${e instanceof Error ? e.message : e}`);
   process.exitCode = 2;
 }

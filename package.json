@@ -1,12 +1,12 @@
 {
-  "name": "evalgate",
+  "name": "eval-regression-check",
   "version": "0.1.0",
   "description": "Tells a real drop in an AI eval from random noise",
   "type": "module",
   "author": "Hruthik Narayan Sarva",
-  "repository": "github:hruthik29/evalgate",
+  "repository": "github:hruthik29/eval-regression-check",
   "engines": { "node": ">=22" },
-  "bin": { "evalgate": "dist/cli.js" },
+  "bin": { "eval-regression-check": "dist/cli.js" },
   "files": ["dist"],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

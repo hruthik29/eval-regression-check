@@ -7,7 +7,7 @@
    "cases": 50,
    "anyDrop": 0.43,
    "over5": 0.207,
-   "evalgate": 0.041,
+   "paired": 0.041,
    "unsure": 0.765
   },
   {
@@ -16,7 +16,7 @@
    "cases": 114,
    "anyDrop": 0.471,
    "over5": 0.122,
-   "evalgate": 0.047,
+   "paired": 0.047,
    "unsure": 0.631
   },
   {
@@ -25,7 +25,7 @@
    "cases": 50,
    "anyDrop": 0.436,
    "over5": 0.221,
-   "evalgate": 0.043,
+   "paired": 0.043,
    "unsure": 0.773
   },
   {
@@ -34,7 +34,7 @@
    "cases": 114,
    "anyDrop": 0.46,
    "over5": 0.114,
-   "evalgate": 0.042,
+   "paired": 0.042,
    "unsure": 0.632
   },
   {
@@ -43,7 +43,7 @@
    "cases": 50,
    "anyDrop": 0.446,
    "over5": 0.228,
-   "evalgate": 0.047,
+   "paired": 0.047,
    "unsure": 0.79
   },
   {
@@ -52,7 +52,7 @@
    "cases": 114,
    "anyDrop": 0.453,
    "over5": 0.156,
-   "evalgate": 0.046,
+   "paired": 0.046,
    "unsure": 0.694
   },
   {
@@ -61,7 +61,7 @@
    "cases": 50,
    "anyDrop": 0.451,
    "over5": 0.234,
-   "evalgate": 0.05,
+   "paired": 0.05,
    "unsure": 0.785
   },
   {
@@ -70,7 +70,7 @@
    "cases": 114,
    "anyDrop": 0.456,
    "over5": 0.143,
-   "evalgate": 0.041,
+   "paired": 0.041,
    "unsure": 0.688
   }
  ],
