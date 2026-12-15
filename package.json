@@ -4,7 +4,7 @@
   "description": "Tells a real drop in an AI eval from random noise",
   "type": "module",
   "author": "Hruthik Narayan Sarva",
-  "repository": "github:hruthik29/eval-regression-check",
+  "repository": "github:hruthik29/EvalRegressionCheck",
   "engines": { "node": ">=22" },
   "bin": { "eval-regression-check": "dist/cli.js" },
   "files": ["dist"],

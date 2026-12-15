@@ -1,6 +1,6 @@
-# eval-regression-check
+# Eval Regression Check
 
-[![ci](https://github.com/hruthik29/eval-regression-check/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/eval-regression-check/actions/workflows/ci.yml)
+[![ci](https://github.com/hruthik29/EvalRegressionCheck/actions/workflows/ci.yml/badge.svg)](https://github.com/hruthik29/EvalRegressionCheck/actions/workflows/ci.yml)
 
 Tells a real drop in an AI eval from random noise.
 
@@ -8,7 +8,7 @@ Run the same AI agent twice on the same tests and its score drops almost half th
 fails on any drop teaches people to ignore it. This tool fails one only when luck is an unlikely
 explanation, and says so when there is too little evidence to tell.
 
-**[Try it with real agent runs, or your own results](https://hruthik29.github.io/eval-regression-check/)**
+**[Try it with real agent runs, or your own results](https://hruthik29.github.io/EvalRegressionCheck/)**
 
 ![The same agent run twice, with a false alarm](docs/screenshot.png)
 
@@ -27,7 +27,7 @@ Needs Node.js 22 or later. Each file (CSV, JSON or JSON Lines) has one row for e
 case: a `case` and a `score` from 0 to 1, or pass/fail.
 
 ```sh
-npx github:hruthik29/eval-regression-check before.csv after.csv --margin 5
+npx github:hruthik29/EvalRegressionCheck before.csv after.csv --margin 5
 ```
 
 ```
